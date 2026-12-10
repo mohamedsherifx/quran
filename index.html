@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#162D57">
+<meta name="description" content="المصحف - سبع تلاوات كاملة، تشتغل بدون إنترنت على الموبايل.">
+<title>المصحف</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hed">
+  <div class="hed-in">
+    <button id="backBtn" class="ibtn" aria-label="رجوع" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+    </button>
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 5c-5 0-8 3.4-8 8v14h4V13.4c0-2.4 1.5-4.2 4-4.2s4 1.8 4 4.2V27h4V13c0-4.6-3-8-8-8z" fill="currentColor"/><circle cx="16" cy="23.5" r="2.1" fill="currentColor" opacity=".55"/></svg>
+      </span>
+      <span class="bt">
+        <strong id="viewTitle">المصحف</strong>
+        <small id="viewSub">سبع تلاوات كاملة</small>
+      </span>
+    </div>
+    <button id="favBtn" class="ibtn" aria-label="المفضلة وقائمة التشغيل">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6l2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 10l5.2-.8z"/></svg>
+    </button>
+    <button id="storageBtn" class="ibtn" aria-label="المساحة والتحميلات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14" /></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ RECITERS ============ -->
+  <section id="viewReciters" class="view">
+    <div id="resumeCard" hidden></div>
+    <div class="searchwrap">
+      <input id="q" type="search" autocomplete="off" placeholder="دوّر على سورة أو «جزء ١٥»…" aria-label="بحث في السور والأجزاء">
+      <button id="qClear" class="ibtn small" aria-label="مسح البحث" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul id="qList" class="surahs" hidden></ul>
+    <p class="sec-h" id="recH">اختر القارئ</p>
+    <ul id="reciterList" class="reciters"></ul>
+    <p class="note" id="recNote">التلاوات بتتشغل من الإنترنت على طول. لو عايز تسمع من غير نت، نزّل السورة أو القارئ كله من جوه.</p>
+  </section>
+
+  <!-- ============ SURAHS ============ -->
+  <section id="viewSurahs" class="view" hidden>
+    <div class="rhead">
+      <div class="rhead-top">
+        <div>
+          <h2 id="rName">—</h2>
+          <p id="rMeta" class="muted">—</p>
+        </div>
+        <span id="rStyle" class="chip chip-solid">مرتل</span>
+      </div>
+      <button id="dlAllBtn" class="btn btn-ghost">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+        <span id="dlAllLabel">تحميل القارئ كله</span>
+      </button>
+    </div>
+    <ul id="surahList" class="surahs"></ul>
+  </section>
+
+</main>
+
+<!-- ============ PLAYER ============ -->
+<section id="viewFavs" class="view" hidden>
+    <p class="sec-h">المفضلة</p>
+    <ul id="favList" class="surahs"></ul>
+    <p class="sec-h">قائمة التشغيل</p>
+    <ul id="queueList" class="surahs"></ul>
+    <p class="note">دوس على النجمة جنب أي سورة تحبها تفضل هنا. و«قائمة التشغيل» بتمشي ورا بعضها لوحدها.</p>
+  </section>
+
+<section id="player" class="player" hidden aria-label="المشغل">
+  <div class="p-top">
+    <button id="pClose" class="ibtn small" aria-label="إغلاق المشغل">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="p-titles">
+      <strong id="pSurah">—</strong>
+      <small id="pReciter">—</small>
+    </div>
+    <button id="textBtn" class="ibtn small" aria-label="نص السورة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>
+    </button>
+    <button id="pList" class="ibtn small" aria-label="قائمة السور">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+
+  <div class="p-seek">
+    <div class="seekwrap"><div class="seekfill" id="seekFill"></div>
+      <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="موضع التشغيل">
+    </div>
+    <div class="p-times"><span id="tCur">0:00</span><span id="tDur">--:--</span></div>
+  </div>
+
+  <div class="p-ctrl">
+    <button id="prevBtn" class="ibtn" aria-label="السورة السابقة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14L8 12zM6 5v14"/></svg>
+    </button>
+    <button id="back15" class="ibtn" aria-label="رجوع ١٥ ثانية">
+      <svg viewBox="0 0 28 28" class="j15" aria-hidden="true"><path d="M14 4.6V1.9L9.7 5.7 14 9.5V6.8a7.2 7.2 0 11-7.2 7.2"/><text x="14" y="19.4" text-anchor="middle" font-size="8.4" font-weight="700" fill="currentColor" stroke="none">15</text></svg>
+    </button>
+    <button id="playBtn" class="play" aria-label="تشغيل">
+      <svg id="icoPlay" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/></svg>
+      <svg id="icoPause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button id="fwd15" class="ibtn" aria-label="تقديم ١٥ ثانية">
+      <svg viewBox="0 0 28 28" class="j15" aria-hidden="true"><path d="M14 4.6V1.9l4.3 3.8L14 9.5V6.8a7.2 7.2 0 107.2 7.2"/><text x="14" y="19.4" text-anchor="middle" font-size="8.4" font-weight="700" fill="currentColor" stroke="none">15</text></svg>
+    </button>
+    <button id="nextBtn" class="ibtn" aria-label="السورة التالية">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l10-7zM18 5v14"/></svg>
+    </button>
+  </div>
+
+  <div class="p-chips">
+    <button id="shareBtn" class="chip chip-ic" aria-label="مشاركة التلاوة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg>
+      مشاركة
+    </button>
+    <button id="speedBtn" class="chip" aria-label="سرعة التشغيل">1×</button>
+    <button id="repeatBtn" class="chip" aria-label="التكرار">تكرار: تلقائي</button>
+    <button id="sleepBtn" class="chip" aria-label="مؤقت النوم">مؤقت</button>
+    <button id="dlBtn" class="chip" aria-label="تحميل السورة">تحميل</button>
+    <button id="addQBtn" class="chip" aria-label="أضف لقائمة التشغيل">+ قائمة</button>
+  </div>
+  <div id="sleepBar" class="sleepbar" hidden><span id="sleepLeft"></span></div>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+
+<div id="updBar" class="upd" hidden>
+  <span>في نسخة جديدة من التطبيق</span>
+  <button id="updBtn" class="upd-btn" type="button">حدّث</button>
+</div>
+
+<!-- ============ SHEET ============ -->
+<div id="overlay" class="overlay" hidden></div>
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-h">
+    <strong id="sheetTitle">المساحة</strong>
+    <button id="sheetClose" class="ibtn small" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div id="sheetBody" class="sheet-b"></div>
+</div>
+
+<div id="textView" class="tview" hidden aria-label="نص السورة">
+  <header class="tv-head">
+    <button id="tvClose" class="ibtn small" aria-label="إغلاق النص">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="tv-title"><strong id="tvSurah">—</strong><small id="tvMeta">—</small></div>
+    <button id="tvShare" class="ibtn small" aria-label="مشاركة الآية كصورة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4l4 4M5 14v5h14v-5"/></svg>
+    </button>
+    <button id="tvPlay" class="ibtn small" aria-label="تشغيل أو إيقاف">
+      <svg id="tvIcoPlay" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/></svg>
+      <svg id="tvIcoPause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </header>
+  <div id="tvBody" class="tv-body"></div>
+</div>
+
+<audio id="audio" preload="metadata" playsinline></audio>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
